@@ -21,6 +21,10 @@ jobs:
     permissions:
       actions: read
       contents: read
+      # Required although upload-sarif is false: the called workflow's job
+      # declares security-events: write, and GitHub refuses to start a nested
+      # job that asks for more than the caller grants (startup_failure).
+      security-events: write
     uses: google/osv-scanner-action/.github/workflows/osv-scanner-reusable.yml@a2b667c3c1f146327c5e3ec33cc24173895ae77e # v2.8.0
     with:
       upload-sarif: false
@@ -31,6 +35,10 @@ jobs:
     permissions:
       actions: read
       contents: read
+      # Required although upload-sarif is false: the called workflow's job
+      # declares security-events: write, and GitHub refuses to start a nested
+      # job that asks for more than the caller grants (startup_failure).
+      security-events: write
     uses: google/osv-scanner-action/.github/workflows/osv-scanner-reusable-pr.yml@a2b667c3c1f146327c5e3ec33cc24173895ae77e # v2.8.0
     with:
       upload-sarif: false
