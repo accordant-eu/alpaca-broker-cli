@@ -1,0 +1,36 @@
+name: OSV-Scanner
+
+# Vulnerability scan of the dependency lockfiles with Google's OSV-Scanner
+# (this private repo has no Dependabot alerts on the free plan).
+# Scheduled scans report but never fail; PR scans fail only on vulnerabilities
+# the PR introduces. Results go to the job summary and an artifact: SARIF upload
+# to code scanning needs GitHub Advanced Security on private repos, so it is off.
+
+on:
+  pull_request:
+  merge_group:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  scan-scheduled:
+    if: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
+    permissions:
+      actions: read
+      contents: read
+    uses: google/osv-scanner-action/.github/workflows/osv-scanner-reusable.yml@a2b667c3c1f146327c5e3ec33cc24173895ae77e # v2.8.0
+    with:
+      upload-sarif: false
+      fail-on-vuln: false
+
+  scan-pr:
+    if: ${{ github.event_name == 'pull_request' || github.event_name == 'merge_group' }}
+    permissions:
+      actions: read
+      contents: read
+    uses: google/osv-scanner-action/.github/workflows/osv-scanner-reusable-pr.yml@a2b667c3c1f146327c5e3ec33cc24173895ae77e # v2.8.0
+    with:
+      upload-sarif: false

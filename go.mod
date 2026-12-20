@@ -2,6 +2,8 @@ module github.com/johanhellman/alpaca-broker-cli
 
 go 1.26.0
 
+toolchain go1.26.12
+
 require (
 	cloud.google.com/go v0.123.0
 	github.com/alpacahq/alpaca-trade-api-go/v3 v3.11.0
